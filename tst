@@ -15,7 +15,7 @@ TuniLib;Wirth;Digital Circuit Design;5
 TuniLib;Wirth;Programming in Modula-2;3
 Sampola;Rivest;Introduction to Algorithms;3
 TuniLib;Korpela;C-ohjelmointikieli;on-the-shelf
-Metso;Korpela;C-ohjelmointikieli3
+Metso;Korpela;C-ohjelmointikieli;3
 Metso;Wirth;Compiler Construction;7
 Metso;Sebesta;Programming Languages;3
 TuniLib;Dawson;Beginning C++ Game Programming;on-the-shelf

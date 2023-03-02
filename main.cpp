@@ -2,12 +2,16 @@
 #include <string>
 #include <map>
 #include <fstream>
-#include "library.cpp"
 #include <vector>
+#include <set>
+
+//author with books name and reservation status
+using Author = std::map<std::string,int>;
+using Library = std::set<Author>;
 
 int main()
 {
-    std::string file_name;
+    std::string file_name = "";
     std::cout << "Input file: ";
     std::getline(std::cin, file_name);
 
@@ -18,12 +22,12 @@ int main()
         return 1;
     }else{
 
-        std::string row ;
+        std::string row ="" ;
         const char divider = ';';
-        std::string::size_type info_start;
-        std::string::size_type info_end;
-        const std::vector<std::string> info_types = {"Library","Author",
-                                                 "Book"};
+        std::string::size_type info_start = 0;
+        std::string::size_type info_end = 0;
+        const std::vector<std::string> info_types = {"library","author",
+                                                 "book"};
         //reservation amount is added in the end.
         std::string info;
 
@@ -40,7 +44,8 @@ int main()
                     std::cout << "Error: empty field" << std::endl;
                     return 1;
                 }
-                info = row.substr(info_start,info_end);
+
+                info = row.substr(info_start,info_end-info_start);
                 bool contain_info = false;
 
                 for(char c : info){
@@ -48,16 +53,13 @@ int main()
                         contain_info = true;
                    }
                 }
-                if(not contain_info){
+                if(not contain_info || info.length() == 0){
                     std::cout << "Error: empty field" << std::endl;
                     return 1;
-                }
-            }
+                }else{
+                    info_start = info_end+1; //starts reading from the end of the next one
+                }}
 
-            if(divider_amount != 3 ){
-                std::cout << "Error: empty field" << std::endl;
-                return 1;
-            }
         }
 
         input_file.close();
