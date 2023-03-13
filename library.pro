@@ -4,7 +4,11 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
+        library.cpp \
         main.cpp
 
 DISTFILES += \
     tst
+
+HEADERS += \
+    library.hh
