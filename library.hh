@@ -20,11 +20,11 @@ public:
     Library(std::string const &name);
     void addAuthor(std::string const & author);
     void addBook(std::string author, std::string title, int reservations);
+    int getReservationStatus (std::string author, std::string &title);
 
 private:
     std::string name_ = "";
     Collection collection_= {};
-
 };
 
 #endif // LIBRARY_HH

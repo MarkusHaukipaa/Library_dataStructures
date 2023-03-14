@@ -18,3 +18,12 @@ void Library::addBook(std::string author, std::string title, int reservations){
     addAuthor(author);
     collection_.at(author).push_back(book);
 }
+
+/*int Library::getReservationStatus(std::string author, std::string &title){
+//returns the reservation status of a book
+    for(Book book : collection_.at(author)){
+        if(book.title == title){
+            return
+        }
+    }
+}*/
