@@ -27,9 +27,7 @@
  *
  * Notes:
  * in lots of places more functions would be needed to make the code cleaner.
- * */
- *
-*/
+ */
 #include <iostream>
 #include <string>
 #include <map>
