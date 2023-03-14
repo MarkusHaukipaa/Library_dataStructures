@@ -7,13 +7,16 @@ Library::Library(std::string const &name):
 
 void Library::addAuthor(const std::string &author){
     // Check if the writer exists already and add them if not
+
     if(collection_.find(author) == collection_.end()){
         collection_.insert({author,{}});
     }
 }
 
 void Library::addBook(std::string author, std::string title, int reservations){
-//add a new book with its title,reservation status, to the authors collection
+    //add a new book with its title,reservation status,
+    //to the authors collection
+
     Book book{author,title,reservations};
     addAuthor(author);
     collection_.at(author).push_back(book);
@@ -41,7 +44,7 @@ bool Library::authorExists(std::string authors_name){
 
 }
 int Library::getReservationStatus(std::string author, std::string &title){
-//returns the reservation status of a book
+    //returns the reservation status of a book
     for(Book const book : collection_.at(author)){
         if(book.title == title){
             return book.reservations;

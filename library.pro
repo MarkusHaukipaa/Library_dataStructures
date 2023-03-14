@@ -7,8 +7,7 @@ SOURCES += \
         library.cpp \
         main.cpp
 
-DISTFILES += \
-    tst
+DISTFILES +=
 
 HEADERS += \
     library.hh

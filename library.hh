@@ -15,6 +15,11 @@ struct Book
 
 using Collection = std::map <std::string, std::vector<Book>>;
 
+/* A library object that contains the librarys information
+ * the info is added when the file is read and then
+ * available to spection.
+ */
+
 class Library
 {
 public:

@@ -1,4 +1,33 @@
-/*
+/* Library
+ *
+ * Description:
+ *   The program makes a database of librarys out of input file given.
+ *   The library is works similary to a real one. There is a map
+ *   of libraries and library objects. Those objects contain
+ *   information of the libraries books and its author,title and
+ *   reservationstatus.
+ *   File is read in lines that contain 4 lines of info seperated with ';'.
+ *   File is read only once and thats how the library is made.
+ *   There is a interface where you can choose what to do:
+ *   -You can know what libraries are in the database.
+ *   -What books are loanable straight away with their author.
+ *   -What material a certain library holds. (authors,books)
+ *   -What books are in a library from a certain author and their
+ *   reservation status
+ *   -a certain authors books reservation status
+ *   -what books are reservable straightaway and where.
+ *
+ *  The program ends with the users end command quit.
+ *
+ * Programs writer
+ * Name: Markus Haukipää
+ * Student number: 150294591
+ * Username: rkmaha
+ * E-Mail: markus.haukipaa@tuni.fi
+ *
+ * Notes:
+ * in lots of places more functions would be needed to make the code cleaner.
+ * */
  *
 */
 #include <iostream>
@@ -203,7 +232,9 @@ void printAuthorsBooks(Database &db,
 }
 
 void reservableBooks(Database &db, std::string author,std::string title){
-    //prints the reservable books and if prints if book or author doesnt exist
+    //prints the reservable books and if prints if there are problems
+    //with the info or reservation status
+
     int r = 0;
     std::map<std::string,int> librarys_reservations = {};
     std::vector<int> reservation_amounts = {};
@@ -240,6 +271,7 @@ void reservableBooks(Database &db, std::string author,std::string title){
                                        std::end(reservation_amounts));
 
             if(lowest_reservation_status >= 100){
+                //too many reservations
                 std::cout << "Book is not reservable from any library"
                           << std::endl;
             }else{
