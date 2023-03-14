@@ -1,3 +1,6 @@
+/*
+ *
+*/
 #include <iostream>
 #include <string>
 #include <map>
@@ -264,7 +267,7 @@ int main(){
     std::cout << "Input file: ";
     std::getline(std::cin, filename);
 
-    if(not succesfullyReadFile("tst", database)){
+    if(not succesfullyReadFile(filename, database)){
         return EXIT_FAILURE;
     }else{
         std::string command = "";
