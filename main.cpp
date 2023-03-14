@@ -122,19 +122,40 @@ void getMaterial(Database &db, std::string library_name){
             std::cout << author + ": " + title << std::endl;
     }
 }
-/*void printLoanableBooks(Database const &database){
-/*prints all books and their author that are on the self
-and loanable (reservation = 0)
 
-std::set<std::string> loanable_books = {};
+void printLoanableBooks(Database &db){
+    //print all on the shelf loanable books (reservation=0)
+    std::set<std::string> loanable_authors = {};
+    std::map<std::string, std::string> loanable_books_authors = {};
+    std::string author = "";
+    std::set<std::string> book_titles = {};
+    std::string library_name = "";
+    int r = 0;
 
-for(Database::const_iterator iter = db.begin();
-    iter != db.end();
-    iter++){
-    for(std::string author = iter->second.collection_)
+    for(auto pair : db){
+        library_name = pair.first;
+
+        for(auto author_book : pair.second.getCollection()){
+            author = author_book.first;
+            book_titles = db.at(library_name).getAuthorsBooks(author);
+            for(std::string title : book_titles){
+                r = db.at(library_name).getReservationStatus(author,title);
+                if(r == 0){
+                    loanable_authors.insert(author);
+                    loanable_books_authors.insert({title,author});
+                }
+            }
+        }
+    }
+    for(std::string author_name : loanable_authors){
+        for(auto book_author : loanable_books_authors){
+            if(book_author.second == author_name){
+                std::cout << author_name << ": "
+                          << book_author.first << std::endl;
+            }
+        }
+    }
 }
-
-                                    }*/
 void removeQuates(std::string &text){
     //removes quates if there are any adn returns the un quotet book title
     if(text.at(0) == '"' && text.at(text.size()-1)== '"'){
@@ -177,6 +198,66 @@ void printAuthorsBooks(Database &db,
     }
 
 }
+
+void reservableBooks(Database &db, std::string author,std::string title){
+    //prints the reservable books and if prints if book or author doesnt exist
+    int r = 0;
+    std::map<std::string,int> librarys_reservations = {};
+    std::vector<int> reservation_amounts = {};
+    std::set<std::string> book_titles = {};
+    std::vector<std::string>  libraries_with_libraries = {};
+
+    for(auto pair : db){
+        if(pair.second.authorExists(author)){
+            libraries_with_libraries.push_back(pair.first);
+        }
+    }
+    if(libraries_with_libraries.empty()){
+        std::cout<< "Error: unknown author"
+                 << std::endl;
+    }else{
+        for(std::string library_name : libraries_with_libraries){
+
+            book_titles = db.at(library_name).getAuthorsBooks(author);
+
+            for(std::string book_name : book_titles){
+                if(title == book_name){
+                    r = db.at(library_name).getReservationStatus(author,title);
+                    librarys_reservations.insert({library_name,r});
+                    reservation_amounts.push_back(r);
+                }
+            }
+        }
+        if(librarys_reservations.empty()){
+            std::cout << "Book is not a library book" << std::endl;
+
+        }else{
+            int lowest_reservation_status
+                    = *std::min_element(std::begin(reservation_amounts),
+                                       std::end(reservation_amounts));
+
+            if(lowest_reservation_status >= 100){
+                std::cout << "Book is not reservable from any library"
+                          << std::endl;
+            }else{
+                if (lowest_reservation_status == 0){
+                    std::cout << "on-the-shelf" << std::endl;
+                for(auto lr : librarys_reservations){
+                    if(lr.second == lowest_reservation_status){
+                        std::cout << "--- " << lr.first << std::endl;
+                    }
+                }}else{
+                    std::cout << lowest_reservation_status << " reservations" << std::endl;
+
+                    for(auto lr : librarys_reservations){
+                        if(lr.second == lowest_reservation_status){
+                            std::cout << "--- " << lr.first << std::endl;
+                        }
+                    }
+                }}
+        }
+    }
+}
 int main(){
     Database database = {};
     std::string filename = "";
@@ -199,7 +280,7 @@ int main(){
                 printLibraries(database);
             }
             else if(command == "loanable"){
-                //printLoanableBooks(database)
+                printLoanableBooks(database);
             }
 
             else if(command_vector.empty()){
@@ -220,8 +301,6 @@ int main(){
                     }
                 }
             }
-
-            //other commands need more information
 
             else if(command_vector.at(0) == "books"){
                 if(not validLine(command_vector,3)){
@@ -249,10 +328,10 @@ int main(){
                 if(command_vector.size() < 3){
                     std::cout<< "Error: wrong number of parameters"
                              << std::endl;
-                }else{std::string author_name = command_vector.at(1);
-                std::string book_name =  vectorsToString(command_vector);
-                std::cout << book_name;
-                //reservableBooks(database, author_name, book_name);
+                }else{
+                    std::string author = command_vector.at(1);
+                    std::string book =  vectorsToString(command_vector);
+                    reservableBooks(database, author, book);
                 }
             }
 
@@ -262,5 +341,4 @@ int main(){
             }
         }
     }
-
 }
