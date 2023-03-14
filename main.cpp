@@ -244,7 +244,7 @@ void reservableBooks(Database &db, std::string author,std::string title){
                           << std::endl;
             }else{
                 if (lowest_reservation_status == 0){
-                    std::cout << "on-the-shelf" << std::endl;
+                    std::cout << "on the shelf" << std::endl;
                 for(auto lr : librarys_reservations){
                     if(lr.second == lowest_reservation_status){
                         std::cout << "--- " << lr.first << std::endl;
