@@ -194,7 +194,7 @@ void printAuthorsBooks(Database &db,
         int reservations = db.at(library_name).getReservationStatus(author,title);
 
         if(reservations == 0){
-            std::cout << title << " --- on-the-shelf" << std::endl;
+            std::cout << title << " --- on the shelf" << std::endl;
         }else{
             std::cout << title << " --- " << reservations << " reservations" << std::endl;
         }
@@ -216,7 +216,7 @@ void reservableBooks(Database &db, std::string author,std::string title){
         }
     }
     if(libraries_with_libraries.empty()){
-        std::cout<< "Error: unknown author"
+        std::cout<< "Book is not a library book"
                  << std::endl;
     }else{
         for(std::string library_name : libraries_with_libraries){
