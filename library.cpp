@@ -19,11 +19,33 @@ void Library::addBook(std::string author, std::string title, int reservations){
     collection_.at(author).push_back(book);
 }
 
-/*int Library::getReservationStatus(std::string author, std::string &title){
+std::set<std::string> Library::getAuthorsBooks(std::string author){
+    //gets authors books by its title
+    std::set<std::string> authors_book_title = {};
+
+    for(Book const book : collection_.at(author)){
+        authors_book_title.insert(book.title);
+    }
+
+    return authors_book_title;
+}
+
+Collection Library::getCollection(){
+    //get collection
+    return collection_;
+}
+
+bool Library::authorExists(std::string authors_name){
+    //checks author exists
+    return (collection_.find(authors_name) != collection_.end());
+
+}
+int Library::getReservationStatus(std::string author, std::string &title){
 //returns the reservation status of a book
-    for(Book book : collection_.at(author)){
+    for(Book const book : collection_.at(author)){
         if(book.title == title){
-            return
+            return book.reservations;
         }
     }
-}*/
+    return 404; // just for causion.
+}

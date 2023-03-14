@@ -4,6 +4,7 @@
 #include <string>
 #include <map>
 #include <vector>
+#include <set>
 
 struct Book
 {
@@ -21,6 +22,9 @@ public:
     void addAuthor(std::string const & author);
     void addBook(std::string author, std::string title, int reservations);
     int getReservationStatus (std::string author, std::string &title);
+    std::set<std::string>  getAuthorsBooks(std::string author);
+    Collection getCollection ();
+    bool authorExists(std::string authors_name);
 
 private:
     std::string name_ = "";
